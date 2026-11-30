@@ -5,6 +5,8 @@ import { LUMORA_ASSETS } from "@/lib/lumoraAssets";
 
 interface LumoraProductStageProps {
   stageWrapRef: React.RefObject<HTMLDivElement | null>;
+  pointerTiltRef: React.RefObject<HTMLDivElement | null>;
+  shadowRef: React.RefObject<HTMLDivElement | null>;
   frontLayerRef: React.RefObject<HTMLDivElement | null>;
   angleLayerRef: React.RefObject<HTMLDivElement | null>;
   dropletLayerRef: React.RefObject<HTMLDivElement | null>;
@@ -15,6 +17,8 @@ interface LumoraProductStageProps {
 
 export function LumoraProductStage({
   stageWrapRef,
+  pointerTiltRef,
+  shadowRef,
   frontLayerRef,
   angleLayerRef,
   dropletLayerRef,
@@ -38,12 +42,14 @@ export function LumoraProductStage({
         />
 
         {/* Soft studio ground shadow */}
-        <div className="pointer-events-none absolute -bottom-3 h-6 w-36 rounded-full bg-[#1B1A17]/20 blur-xl sm:w-44" />
-
-        {/* Inner breathing + tilt wrapper (isolated from GSAP outer transform) */}
         <div
-          className="lumora-breathe relative h-full w-full"
-        >
+          ref={shadowRef}
+          className="pointer-events-none absolute -bottom-3 h-6 w-36 rounded-full bg-[#1B1A17]/20 blur-xl will-change-transform sm:w-44"
+        />
+
+        {/* Inner breathing + pointer parallax + ingredient tilt (isolated from GSAP scroll transform) */}
+        <div ref={pointerTiltRef} className="relative h-full w-full will-change-transform">
+        <div className="lumora-breathe relative h-full w-full">
         <div
           className="relative h-full w-full transition-transform duration-500 ease-out"
           style={{ transform: `rotate(${tiltOffsetDeg}deg)` }}
@@ -95,6 +101,7 @@ export function LumoraProductStage({
               className="object-contain drop-shadow-[0_24px_36px_rgba(27,26,23,0.16)]"
             />
           </div>
+        </div>
         </div>
         </div>
       </div>

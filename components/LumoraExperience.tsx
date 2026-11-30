@@ -41,6 +41,8 @@ export function LumoraExperience() {
   const rootRef = useRef<HTMLDivElement>(null);
   const stageBgRef = useRef<HTMLDivElement>(null);
   const stageWrapRef = useRef<HTMLDivElement>(null);
+  const pointerTiltRef = useRef<HTMLDivElement>(null);
+  const shadowRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const frontLayerRef = useRef<HTMLDivElement>(null);
   const angleLayerRef = useRef<HTMLDivElement>(null);
@@ -64,6 +66,32 @@ export function LumoraExperience() {
     reducedMotion,
     onDarkNavChange: setDarkNav,
   });
+
+  // Desktop-only subtle pointer parallax on inner product wrapper (never conflicts with scroll)
+  useEffect(() => {
+    if (isMobile || reducedMotion) return;
+    const tiltEl = pointerTiltRef.current;
+    const shadowEl = shadowRef.current;
+    if (!tiltEl || !shadowEl) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+
+    const gsap = ensureGsapRegistered();
+    const rotTo = gsap.quickTo(tiltEl, "rotation", { duration: 0.7, ease: "power3.out" });
+    const xTo = gsap.quickTo(tiltEl, "x", { duration: 0.7, ease: "power3.out" });
+    const shadowXTo = gsap.quickTo(shadowEl, "x", { duration: 0.8, ease: "power3.out" });
+
+    const onMove = (e: MouseEvent) => {
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2; // -1..1
+      rotTo(nx * 2.2);
+      xTo(nx * 8);
+      shadowXTo(-nx * 10);
+    };
+
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+    };
+  }, [isMobile, reducedMotion]);
 
   // Hero Entrance Sequence (runs once when preloader completes)
   useEffect(() => {
@@ -186,6 +214,8 @@ export function LumoraExperience() {
 
       <LumoraProductStage
         stageWrapRef={stageWrapRef}
+        pointerTiltRef={pointerTiltRef}
+        shadowRef={shadowRef}
         frontLayerRef={frontLayerRef}
         angleLayerRef={angleLayerRef}
         dropletLayerRef={dropletLayerRef}
@@ -196,7 +226,6 @@ export function LumoraExperience() {
 
       <main id="main-content" tabIndex={-1} className="relative z-20">
         <HeroSection
-          hasInteracted={true}
           onShopClick={() => scrollToSection("purchase")}
           onExploreClick={() => scrollToSection("formula")}
           onCursorInteractive={handleCursorInteractive}

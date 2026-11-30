@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { ensureGsapRegistered } from "@/lib/gsap";
 import { LUMORA_ASSETS } from "@/lib/lumoraAssets";
 import { Navbar } from "@/components/navbar/Navbar";
 import { Footer } from "@/components/footer/Footer";
@@ -75,9 +76,45 @@ const PRINCIPLES = [
 export default function AboutPage() {
   const [activeStepIdx, setActiveStepIdx] = useState(0);
   const currentStep = TIMELINE_STEPS[activeStepIdx];
+  const aboutRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = aboutRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const gsap = ensureGsapRegistered();
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".about-hero-stagger",
+        { y: 18, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "transform",
+        }
+      );
+      gsap.fromTo(
+        ".about-hero-image",
+        { clipPath: "inset(8% 0 0 0)", scale: 1.07, opacity: 0 },
+        {
+          clipPath: "inset(0% 0 0 0)",
+          scale: 1,
+          opacity: 1,
+          duration: 0.9,
+          ease: "power3.out",
+          clearProps: "transform,clipPath",
+        }
+      );
+    }, aboutRef);
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#F8F5EF] text-[#1B1A17]">
+    <div ref={aboutRef} className="min-h-screen bg-[#F8F5EF] text-[#1B1A17]">
       <Navbar />
 
       <main>
@@ -85,17 +122,17 @@ export default function AboutPage() {
         <section className="mx-auto max-w-7xl px-5 pt-32 pb-20 sm:px-8 lg:px-12 lg:pt-40 lg:pb-24">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="meta-label mb-5 flex items-center gap-3 text-[#5C574F]">
+              <div className="about-hero-stagger meta-label mb-5 flex items-center gap-3 text-[#5C574F]">
                 <span className="h-px w-8 bg-[#B89550]" aria-hidden="true" />
                 <span>ABOUT LUMORA · BRAND PHILOSOPHY</span>
               </div>
 
-              <h1 className="font-editorial text-[clamp(3rem,7vw,6.2rem)] leading-[0.94] font-light tracking-[-0.02em]">
+              <h1 className="about-hero-stagger font-editorial text-[clamp(3rem,7vw,6.2rem)] leading-[0.94] font-light tracking-[-0.02em]">
                 SKINCARE, <br />
                 <span className="italic text-[#2D2A24]">WITH INTENTION.</span>
               </h1>
 
-              <p className="mt-8 max-w-xl text-base leading-relaxed text-[#5C574F] sm:text-lg">
+              <p className="about-hero-stagger mt-8 max-w-xl text-base leading-relaxed text-[#5C574F] sm:text-lg">
                 LUMORA was created around a simple idea: great skincare should
                 feel considered, effective and effortless enough to become part
                 of your everyday ritual.
@@ -103,7 +140,7 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden border border-[#1B1A17]/10 bg-[#F1ECE1] p-8">
+              <div className="about-hero-image relative flex aspect-[4/5] items-center justify-center overflow-hidden border border-[#1B1A17]/10 bg-[#F1ECE1] p-8">
                 <div className="relative h-full w-full">
                   <Image
                     src={LUMORA_ASSETS.angle}

@@ -193,37 +193,6 @@ export function useLumoraScroll({
             },
           }
         );
-
-        gsap.fromTo(
-          ".ritual-step",
-          { x: -16, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 0.75,
-            stagger: 0.14,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: "#ritual",
-              start: "top 70%",
-              once: true,
-            },
-          }
-        );
-
-        const ritualLine = document.getElementById("ritual-progress-line");
-        if (ritualLine) {
-          gsap.to(ritualLine, {
-            scaleY: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#ritual",
-              start: "top 65%",
-              end: "bottom 70%",
-              scrub: true,
-            },
-          });
-        }
       } else {
         // Reduced motion: static hero pose + clean background/nav sync
         applyStateAtProgress(0);

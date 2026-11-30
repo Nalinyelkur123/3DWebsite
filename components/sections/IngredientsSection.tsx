@@ -80,11 +80,27 @@ export function IngredientsSection({
 
           {/* Right editorial ingredient list & active spotlight */}
           <div className="pointer-events-auto lg:col-span-6">
-            {/* Active spotlight with subtle connecting hairline */}
+            {/* Active spotlight with SVG connecting line */}
             <div
               key={activeIngredient.id}
-              className="lumora-fade-up mb-10 border-l-2 border-[#B89550] pl-6"
+              className="lumora-fade-up relative mb-10 border-l-2 border-[#B89550] pl-6"
             >
+              <svg
+                viewBox="0 0 120 2"
+                className="mb-3 hidden h-0.5 w-24 lg:block"
+                aria-hidden="true"
+              >
+                <line
+                  x1="0"
+                  y1="1"
+                  x2="120"
+                  y2="1"
+                  stroke="#B89550"
+                  strokeWidth="1.5"
+                  strokeDasharray="120"
+                  strokeDashoffset="0"
+                />
+              </svg>
               <div className="flex items-center gap-3">
                 <span className="meta-label text-[#B89550]">
                   {activeIngredient.index} · {activeIngredient.concentration}

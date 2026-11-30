@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { ensureGsapRegistered } from "@/lib/gsap";
 import { useStore } from "@/context/StoreContext";
 import { CATALOG_PRODUCTS } from "@/data/catalog";
 
@@ -24,6 +25,28 @@ export function Navbar({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!mobileMenuOpen || !mobileMenuRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const gsap = ensureGsapRegistered();
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".mobile-nav-item",
+        { x: 18, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.42,
+          stagger: 0.05,
+          ease: "power3.out",
+          clearProps: "transform",
+        }
+      );
+    }, mobileMenuRef);
+    return () => ctx.revert();
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -258,6 +281,7 @@ export function Navbar({
       {/* Mobile full-screen navigation overlay */}
       {mobileMenuOpen && (
         <div
+          ref={mobileMenuRef}
           className="fixed inset-0 z-50 bg-[#151412] text-[#F8F5EF] lg:hidden"
           role="dialog"
           aria-modal="true"
@@ -293,7 +317,7 @@ export function Navbar({
                   { label: "ACCOUNT", href: user ? "/account" : "/login" },
                   { label: "CART", href: "/cart" },
                 ].map((item, idx) => (
-                  <li key={item.label}>
+                  <li key={item.label} className="mobile-nav-item">
                     <Link
                       href={item.href}
                       onClick={(e) => {

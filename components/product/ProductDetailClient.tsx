@@ -13,6 +13,7 @@ import {
   Star,
   Truck,
 } from "lucide-react";
+import { ensureGsapRegistered } from "@/lib/gsap";
 import { CATALOG_PRODUCTS, type CatalogProduct } from "@/data/catalog";
 import { useStore } from "@/context/StoreContext";
 import { Navbar } from "@/components/navbar/Navbar";
@@ -37,6 +38,30 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
     useState<CatalogProduct | null>(null);
 
   const mainCtaRef = useRef<HTMLDivElement>(null);
+  const infoColRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const col = infoColRef.current;
+    if (!col || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const gsap = ensureGsapRegistered();
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".pdp-stagger",
+        { y: 14, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.55,
+          stagger: 0.06,
+          ease: "power3.out",
+          clearProps: "transform",
+        }
+      );
+    }, infoColRef);
+    return () => ctx.revert();
+  }, []);
 
   useEffect(() => {
     const el = mainCtaRef.current;
@@ -125,8 +150,8 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             <ProductGallery product={product} />
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="flex items-center justify-between">
+          <div ref={infoColRef} className="lg:col-span-6">
+            <div className="pdp-stagger flex items-center justify-between">
               <span className="meta-label text-[#B89550]">
                 {product.brand} · {product.category}
               </span>
@@ -150,11 +175,11 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
               </button>
             </div>
 
-            <h1 className="font-editorial mt-3 text-4xl font-light text-[#1B1A17] sm:text-5xl">
+            <h1 className="pdp-stagger font-editorial mt-3 text-4xl font-light text-[#1B1A17] sm:text-5xl">
               {product.name}
             </h1>
 
-            <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-[#5C574F]">
+            <div className="pdp-stagger mt-3 flex flex-wrap items-center gap-4 text-xs text-[#5C574F]">
               <div
                 className="flex items-center gap-1"
                 aria-label={`Rated ${product.rating} out of 5`}
@@ -178,11 +203,11 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
               <span className="meta-label">{product.size}</span>
             </div>
 
-            <div className="font-editorial mt-5 text-3xl tabular-nums text-[#1B1A17]">
+            <div className="pdp-stagger font-editorial mt-5 text-3xl tabular-nums text-[#1B1A17]">
               {product.formattedPrice}
             </div>
 
-            <p className="mt-4 text-base leading-relaxed text-[#5C574F]">
+            <p className="pdp-stagger mt-4 text-base leading-relaxed text-[#5C574F]">
               {product.shortDescription}
             </p>
 

@@ -54,12 +54,12 @@ export function buildBaseKeyframes(
 ): ProductKeyframe[] {
   if (isMobile) {
     return [
-      { domId: "hero", progress: 0, xVw: 0, yVh: 16, scale: 1, rotation: 0, bgColor: "#F8F5EF", isDark: false, layer: "front", auraOpacity: 0.28 },
-      { domId: "formula", progress: 0.14, xVw: 0, yVh: 2, scale: 0.9, rotation: -3, bgColor: "#F4EFE4", isDark: false, layer: "angle", auraOpacity: 0.25 },
+      { domId: "hero", progress: 0, xVw: 0, yVh: 2, scale: 0.86, rotation: 0, bgColor: "#F8F5EF", isDark: false, layer: "front", auraOpacity: 0.28 },
+      { domId: "formula", progress: 0.14, xVw: 0, yVh: 2, scale: 0.94, rotation: -3, bgColor: "#F4EFE4", isDark: false, layer: "angle", auraOpacity: 0.25 },
       { domId: "ingredients", progress: 0.3, xVw: 0, yVh: -10, scale: 0.86, rotation: 3, bgColor: "#F8F5EF", isDark: false, layer: "droplet", auraOpacity: 0.3 },
       { domId: "benefits", progress: 0.48, xVw: 0, yVh: -10, scale: 0.84, rotation: -2, bgColor: "#EFE8DA", isDark: false, layer: "detail", auraOpacity: 0.28 },
       { domId: "cinematic-moment", progress: 0.65, xVw: 0, yVh: 0, scale: 1.04, rotation: 0, bgColor: "#151412", isDark: true, layer: "front", auraOpacity: 0.72 },
-      { domId: "ritual", progress: 0.8, xVw: 0, yVh: -12, scale: 0.84, rotation: -3, bgColor: "#F8F5EF", isDark: false, layer: "angle", auraOpacity: 0.25 },
+      { domId: "ritual", progress: 0.8, xVw: 30, yVh: -24, scale: 0.48, rotation: 3, bgColor: "#F8F5EF", isDark: false, layer: "angle", auraOpacity: 0.14 },
       { domId: "purchase", progress: 0.91, xVw: 0, yVh: -12, scale: 0.9, rotation: 0, bgColor: "#F1ECE1", isDark: false, layer: "front", auraOpacity: 0.3 },
       { domId: "final-cta", progress: 1, xVw: 0, yVh: -14, scale: 0.88, rotation: 0, bgColor: "#151412", isDark: true, layer: "front", auraOpacity: 0.68 },
     ];
@@ -67,12 +67,12 @@ export function buildBaseKeyframes(
 
   const xShift = isTablet ? 20 : 23;
   return [
-    { domId: "hero", progress: 0, xVw: isTablet ? 20 : 22, yVh: 0, scale: 1, rotation: 0, bgColor: "#F8F5EF", isDark: false, layer: "front", auraOpacity: 0.3 },
-    { domId: "formula", progress: 0.14, xVw: 0, yVh: 0, scale: 0.9, rotation: -4, bgColor: "#F4EFE4", isDark: false, layer: "angle", auraOpacity: 0.28 },
+    { domId: "hero", progress: 0, xVw: isTablet ? 14 : 16, yVh: 6, scale: 0.9, rotation: -2, bgColor: "#F8F5EF", isDark: false, layer: "front", auraOpacity: 0.34 },
+    { domId: "formula", progress: 0.14, xVw: 0, yVh: 0, scale: 1.0, rotation: 0, bgColor: "#F4EFE4", isDark: false, layer: "angle", auraOpacity: 0.28 },
     { domId: "ingredients", progress: 0.3, xVw: -xShift, yVh: 2, scale: 0.86, rotation: 3.5, bgColor: "#F8F5EF", isDark: false, layer: "droplet", auraOpacity: 0.32 },
     { domId: "benefits", progress: 0.48, xVw: xShift, yVh: 0, scale: 0.82, rotation: -3, bgColor: "#EFE8DA", isDark: false, layer: "detail", auraOpacity: 0.28 },
     { domId: "cinematic-moment", progress: 0.65, xVw: 0, yVh: 2, scale: 1.06, rotation: 0, bgColor: "#151412", isDark: true, layer: "front", auraOpacity: 0.75 },
-    { domId: "ritual", progress: 0.8, xVw: -xShift + 2, yVh: 2, scale: 0.86, rotation: -3.5, bgColor: "#F8F5EF", isDark: false, layer: "angle", auraOpacity: 0.28 },
+    { domId: "ritual", progress: 0.8, xVw: 38, yVh: 18, scale: 0.56, rotation: 3, bgColor: "#F8F5EF", isDark: false, layer: "angle", auraOpacity: 0.16 },
     { domId: "purchase", progress: 0.91, xVw: 0, yVh: 0, scale: 0.94, rotation: 0, bgColor: "#F1ECE1", isDark: false, layer: "front", auraOpacity: 0.32 },
     { domId: "final-cta", progress: 1, xVw: 0, yVh: -12, scale: 0.88, rotation: 0, bgColor: "#151412", isDark: true, layer: "front", auraOpacity: 0.7 },
   ];
