@@ -34,11 +34,35 @@ export function Navbar({
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleSectionLink = (sectionId: string) => {
+  useEffect(() => {
+    if (!mobileMenuOpen && !searchOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+        setSearchOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen, searchOpen]);
+
+  const handleSectionLink = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
     setMobileMenuOpen(false);
-    if (pathname === "/" && onNavigate) {
-      onNavigate(sectionId);
+    if (pathname === "/") {
+      e.preventDefault();
+      if (onNavigate) {
+        onNavigate(sectionId);
+      } else {
+        document
+          .getElementById(sectionId)
+          ?.scrollIntoView({ behavior: "smooth" });
+      }
+      window.history.replaceState(null, "", `/#${sectionId}`);
     } else {
+      e.preventDefault();
       router.push(`/#${sectionId}`);
     }
   };
@@ -66,51 +90,65 @@ export function Navbar({
           scrolled ? "py-3.5" : "py-5"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
           {/* Left: Brand wordmark */}
           <Link
             href="/"
-            className="font-editorial text-xl tracking-[0.28em] uppercase sm:text-2xl"
+            className="font-editorial shrink-0 text-xl tracking-[0.28em] uppercase sm:text-2xl"
           >
             LUMORA
           </Link>
 
           {/* Desktop center links */}
-          <nav
-            aria-label="Primary"
-            className="hidden items-center gap-8 lg:flex"
-          >
-            <Link href="/shop" className="editorial-link meta-label py-1">
-              SHOP
-            </Link>
-            <button
-              type="button"
-              onClick={() => handleSectionLink("formula")}
-              className="editorial-link meta-label py-1"
-            >
-              THE SERUM
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSectionLink("ingredients")}
-              className="editorial-link meta-label py-1"
-            >
-              INGREDIENTS
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSectionLink("ritual")}
-              className="editorial-link meta-label py-1"
-            >
-              RITUAL
-            </button>
-            <Link href="/about" className="editorial-link meta-label py-1">
-              ABOUT
-            </Link>
+          <nav aria-label="Primary" className="hidden lg:block">
+            <ul className="flex items-center gap-7 xl:gap-10">
+              <li>
+                <Link
+                  href="/shop"
+                  className="editorial-link meta-label whitespace-nowrap py-1"
+                >
+                  SHOP
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/product/vitamin-c-brightening-serum"
+                  className="editorial-link meta-label whitespace-nowrap py-1"
+                >
+                  THE SERUM
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#ingredients"
+                  onClick={(e) => handleSectionLink(e, "ingredients")}
+                  className="editorial-link meta-label whitespace-nowrap py-1"
+                >
+                  INGREDIENTS
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#ritual"
+                  onClick={(e) => handleSectionLink(e, "ritual")}
+                  className="editorial-link meta-label whitespace-nowrap py-1"
+                >
+                  RITUAL
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/about"
+                  className="editorial-link meta-label whitespace-nowrap py-1"
+                >
+                  ABOUT
+                </Link>
+              </li>
+            </ul>
           </nav>
 
           {/* Right actions: Search, Account, Bag, Mobile Menu */}
-          <div className="flex items-center gap-1 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
             <button
               type="button"
               onClick={() => setSearchOpen((prev) => !prev)}
@@ -218,74 +256,73 @@ export function Navbar({
       </header>
 
       {/* Mobile full-screen navigation overlay */}
-      <div
-        className={`fixed inset-0 z-50 bg-[#151412] text-[#F8F5EF] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
-          mobileMenuOpen ? "translate-x-0" : "translate-x-full"
-        }`}
-        aria-hidden={!mobileMenuOpen}
-      >
-        <div className="flex h-full flex-col justify-between overflow-y-auto p-6">
-          <div className="flex items-center justify-between">
-            <span className="font-editorial text-xl tracking-[0.28em] uppercase">
-              LUMORA
-            </span>
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(false)}
-              aria-label="Close navigation menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F8F5EF]/20"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </div>
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-[#151412] text-[#F8F5EF] lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+        >
+          <div className="flex h-full flex-col justify-between overflow-y-auto p-6">
+            <div className="flex items-center justify-between">
+              <span className="font-editorial text-xl tracking-[0.28em] uppercase">
+                LUMORA
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                autoFocus
+                aria-label="Close navigation menu"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F8F5EF]/20"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
 
-          <nav aria-label="Mobile" className="my-8 flex flex-col gap-4">
-            {[
-              { label: "SHOP", href: "/shop" },
-              { label: "THE SERUM", section: "formula" },
-              { label: "INGREDIENTS", section: "ingredients" },
-              { label: "RITUAL", section: "ritual" },
-              { label: "ABOUT", href: "/about" },
-              { label: "ACCOUNT", href: user ? "/account" : "/login" },
-              { label: "CONTACT", href: "/about" },
-            ].map((item, idx) =>
-              item.href ? (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-baseline justify-between border-b border-[#F8F5EF]/10 pb-3.5 text-left"
-                >
-                  <span className="font-editorial text-3xl tracking-wide">
-                    {item.label}
-                  </span>
-                  <span className="meta-label text-[#B89550]">
-                    0{idx + 1}
-                  </span>
-                </Link>
-              ) : (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => handleSectionLink(item.section!)}
-                  className="flex items-baseline justify-between border-b border-[#F8F5EF]/10 pb-3.5 text-left"
-                >
-                  <span className="font-editorial text-3xl tracking-wide">
-                    {item.label}
-                  </span>
-                  <span className="meta-label text-[#B89550]">
-                    0{idx + 1}
-                  </span>
-                </button>
-              )
-            )}
-          </nav>
+            <nav aria-label="Mobile" className="my-8">
+              <ul className="flex flex-col gap-4">
+                {[
+                  { label: "SHOP", href: "/shop" },
+                  {
+                    label: "THE SERUM",
+                    href: "/product/vitamin-c-brightening-serum",
+                  },
+                  { label: "INGREDIENTS", href: "/#ingredients", section: "ingredients" },
+                  { label: "RITUAL", href: "/#ritual", section: "ritual" },
+                  { label: "ABOUT", href: "/about" },
+                  { label: "ACCOUNT", href: user ? "/account" : "/login" },
+                  { label: "CART", href: "/cart" },
+                ].map((item, idx) => (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      onClick={(e) => {
+                        if (item.section) {
+                          handleSectionLink(e, item.section);
+                        } else {
+                          setMobileMenuOpen(false);
+                        }
+                      }}
+                      className="flex items-baseline justify-between border-b border-[#F8F5EF]/10 pb-3.5 text-left"
+                    >
+                      <span className="font-editorial text-3xl tracking-wide">
+                        {item.label}
+                      </span>
+                      <span className="meta-label text-[#B89550]">
+                        0{idx + 1}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          <div className="meta-label text-[#F8F5EF]/60">
-            LUMORA · VITAMIN C BRIGHTENING SERUM · 30 ML
+            <div className="meta-label text-[#F8F5EF]/60">
+              LUMORA · VITAMIN C BRIGHTENING SERUM · 30 ML
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </>
   );
 }

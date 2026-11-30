@@ -13,12 +13,14 @@ import {
   Star,
   Truck,
 } from "lucide-react";
-import type { CatalogProduct } from "@/data/catalog";
+import { CATALOG_PRODUCTS, type CatalogProduct } from "@/data/catalog";
 import { useStore } from "@/context/StoreContext";
 import { Navbar } from "@/components/navbar/Navbar";
 import { Footer } from "@/components/footer/Footer";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { IngredientExplorer } from "@/components/product/IngredientExplorer";
+import { ProductCard } from "@/components/shop/ProductCard";
+import { QuickViewModal } from "@/components/shop/QuickViewModal";
 
 interface ProductDetailClientProps {
   product: CatalogProduct | null;
@@ -31,6 +33,8 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
   const [quantity, setQuantity] = useState(1);
   const [openAccordion, setOpenAccordion] = useState<string>("description");
   const [showStickyBar, setShowStickyBar] = useState(false);
+  const [quickViewProduct, setQuickViewProduct] =
+    useState<CatalogProduct | null>(null);
 
   const mainCtaRef = useRef<HTMLDivElement>(null);
 
@@ -298,7 +302,50 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             </div>
           </div>
         </div>
+
+        {/* Related Formulations */}
+        <section
+          aria-labelledby="related-heading"
+          className="mt-24 border-t border-[#1B1A17]/12 pt-16"
+        >
+          <div className="mb-10 flex items-baseline justify-between">
+            <div>
+              <span className="meta-label text-[#B89550]">
+                COMPLETE THE RITUAL
+              </span>
+              <h2
+                id="related-heading"
+                className="font-editorial mt-2 text-3xl font-light sm:text-4xl"
+              >
+                Pair With Your Routine
+              </h2>
+            </div>
+            <Link
+              href="/shop"
+              className="editorial-link meta-label text-[#1B1A17]"
+            >
+              VIEW ALL
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {CATALOG_PRODUCTS.filter((p) => p.id !== product.id)
+              .slice(0, 3)
+              .map((rel) => (
+                <ProductCard
+                  key={rel.id}
+                  product={rel}
+                  onQuickView={setQuickViewProduct}
+                />
+              ))}
+          </div>
+        </section>
       </main>
+
+      <QuickViewModal
+        product={quickViewProduct}
+        onClose={() => setQuickViewProduct(null)}
+      />
 
       {/* Mobile Sticky Bottom Purchase Bar */}
       <div

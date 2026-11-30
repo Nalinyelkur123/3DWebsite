@@ -182,14 +182,14 @@ export function Footer({ onNavigate }: FooterProps) {
               <h2 className="meta-label text-[#B89550]">FOLLOW</h2>
               <ul className="mt-4 space-y-2.5 text-sm text-[#F8F5EF]/75">
                 <li>
-                  <a href="#top" className="hover:text-[#F8F5EF]">
+                  <Link href="/about" className="hover:text-[#F8F5EF]">
                     Instagram
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#top" className="hover:text-[#F8F5EF]">
+                  <Link href="/shop" className="hover:text-[#F8F5EF]">
                     Pinterest
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <a

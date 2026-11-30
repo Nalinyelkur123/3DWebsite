@@ -243,6 +243,18 @@ export function useLumoraScroll({
       document.fonts?.ready.then(() => {
         if (mounted) ScrollTrigger.refresh();
       });
+
+      // Handle direct or cross-route hash navigation (e.g. /#ritual, /#ingredients)
+      const hash = window.location.hash.replace("#", "");
+      if (hash) {
+        const target = document.getElementById(hash);
+        if (target) {
+          requestAnimationFrame(() => {
+            target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+            ScrollTrigger.refresh();
+          });
+        }
+      }
     }, rootRef);
 
     const handlePageShow = () => {

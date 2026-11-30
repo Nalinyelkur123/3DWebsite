@@ -26,6 +26,7 @@ export default function CheckoutPage() {
     "upi"
   );
   const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const emailError =
@@ -50,6 +51,7 @@ export default function CheckoutPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setTouched({ email: true, phone: true, pincode: true });
     if (items.length === 0) {
       setError("Your bag is empty.");
@@ -68,6 +70,7 @@ export default function CheckoutPage() {
       return;
     }
 
+    setIsSubmitting(true);
     const order = placeDemoOrder(city.trim());
     router.push(`/order-success?orderId=${encodeURIComponent(order.id)}`);
   };
@@ -327,9 +330,10 @@ export default function CheckoutPage() {
 
                 <button
                   type="submit"
-                  className="mt-7 w-full bg-[#1B1A17] py-4 text-xs font-medium tracking-[0.22em] text-[#F8F5EF] uppercase transition-colors hover:bg-[#2F2C27]"
+                  disabled={isSubmitting}
+                  className="mt-7 w-full bg-[#1B1A17] py-4 text-xs font-medium tracking-[0.22em] text-[#F8F5EF] uppercase transition-colors hover:bg-[#2F2C27] disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  PLACE ORDER
+                  {isSubmitting ? "PROCESSING..." : "PLACE ORDER"}
                 </button>
               </div>
             </aside>
