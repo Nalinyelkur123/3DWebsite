@@ -8,17 +8,22 @@ interface PreloaderProps {
   onComplete: () => void;
 }
 
+// Show preloader only on initial session visit, never blocking SPA route re-entry
+let hasCompletedInitialPreload = false;
+
 export function Preloader({
   sceneReady,
   reducedMotion,
   onComplete,
 }: PreloaderProps) {
-  const [progress, setProgress] = useState(0);
+  const [skip] = useState(() => hasCompletedInitialPreload || reducedMotion);
+  const [progress, setProgress] = useState(skip ? 100 : 0);
   const [exiting, setExiting] = useState(false);
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(skip);
 
   useEffect(() => {
-    if (reducedMotion) {
+    if (skip) {
+      hasCompletedInitialPreload = true;
       const id = setTimeout(() => {
         onComplete();
       }, 0);
@@ -30,20 +35,20 @@ export function Preloader({
 
     const tick = (now: number) => {
       const elapsed = now - start;
-      // Fast, purposeful ramp to 90%, then 100% once scene is ready (or after 1.3s max)
-      const cap = sceneReady || elapsed > 1300 ? 100 : 88;
-      const target = Math.min(cap, Math.round((elapsed / 1050) * 100));
+      const cap = sceneReady || elapsed > 1100 ? 100 : 88;
+      const target = Math.min(cap, Math.round((elapsed / 900) * 100));
 
       setProgress((prev) => Math.max(prev, target));
 
       if (target >= 100) {
+        hasCompletedInitialPreload = true;
         setTimeout(() => {
           setExiting(true);
           setTimeout(() => {
             setDone(true);
             onComplete();
-          }, 620);
-        }, 180);
+          }, 520);
+        }, 140);
         return;
       }
 
@@ -52,13 +57,13 @@ export function Preloader({
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [sceneReady, reducedMotion, onComplete]);
+  }, [sceneReady, skip, onComplete]);
 
-  if (done || reducedMotion) return null;
+  if (done || skip) return null;
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#151412] px-6 py-10 text-[#F8F5EF] transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#151412] px-6 py-10 text-[#F8F5EF] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
         exiting ? "-translate-y-full" : "translate-y-0"
       }`}
       aria-live="polite"

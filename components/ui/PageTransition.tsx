@@ -10,15 +10,35 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const el = containerRef.current;
-    if (!el || pathname === "/") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
 
     const gsap = ensureGsapRegistered();
-    gsap.fromTo(
+
+    // Never leave a CSS transform on the root wrapper (it breaks position: fixed children)
+    if (
+      pathname === "/" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      gsap.killTweensOf(el);
+      gsap.set(el, { clearProps: "all" });
+      return;
+    }
+
+    const tween = gsap.fromTo(
       el,
-      { opacity: 0, y: 10 },
-      { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }
+      { opacity: 0.85 },
+      {
+        opacity: 1,
+        duration: 0.22,
+        ease: "power2.out",
+        clearProps: "opacity",
+      }
     );
+
+    return () => {
+      tween.kill();
+      gsap.set(el, { clearProps: "all" });
+    };
   }, [pathname]);
 
   return <div ref={containerRef}>{children}</div>;

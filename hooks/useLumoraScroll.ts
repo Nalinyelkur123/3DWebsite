@@ -245,16 +245,25 @@ export function useLumoraScroll({
       });
 
       // Handle direct or cross-route hash navigation (e.g. /#ritual, /#ingredients)
-      const hash = window.location.hash.replace("#", "");
-      if (hash) {
+      const scrollToCurrentHash = () => {
+        const hash = window.location.hash.replace("#", "");
+        if (!hash) return;
         const target = document.getElementById(hash);
         if (target) {
           requestAnimationFrame(() => {
-            target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+            target.scrollIntoView({ behavior: "auto" });
             ScrollTrigger.refresh();
+            ScrollTrigger.update();
           });
         }
-      }
+      };
+
+      scrollToCurrentHash();
+      window.addEventListener("hashchange", scrollToCurrentHash);
+
+      return () => {
+        window.removeEventListener("hashchange", scrollToCurrentHash);
+      };
     }, rootRef);
 
     const handlePageShow = () => {
