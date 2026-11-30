@@ -60,7 +60,7 @@ interface StoreContextValue {
   toggleWishlist: (productId: string) => void;
   isWishlisted: (productId: string) => boolean;
   user: DemoUser | null;
-  loginDemo: (user: DemoUser) => void;
+  loginDemo: (user: DemoUser, remember?: boolean) => void;
   logoutDemo: () => void;
   updateProfile: (user: DemoUser) => void;
   orders: DemoOrder[];
@@ -116,6 +116,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const [cartOpen, setCartOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [persistUser, setPersistUser] = useState(true);
 
   const bagButtonRef = useRef<HTMLButtonElement>(null);
   const flyingDotRef = useRef<HTMLDivElement>(null);
@@ -138,11 +139,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!hydratedRef.current) return;
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const toSave: PersistedState = persistUser
+        ? state
+        : { ...state, user: null };
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
     } catch {
       // Ignore storage quota errors
     }
-  }, [state]);
+  }, [state, persistUser]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -246,7 +250,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const isWishlisted = (productId: string) => state.wishlist.includes(productId);
 
-  const loginDemo = (user: DemoUser) => {
+  const loginDemo = (user: DemoUser, remember = true) => {
+    setPersistUser(remember);
     setState((prev) => ({ ...prev, user }));
   };
 
