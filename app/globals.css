@@ -1,26 +1,144 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-ivory: #f8f5ef;
+  --bg-cream: #f1ece1;
+  --bg-champagne: #e8dec8;
+  --bg-obsidian: #151412;
+  --ink-charcoal: #1b1a17;
+  --ink-muted: #5c574f;
+  --ink-ivory: #f8f5ef;
+  --accent-gold: #b89550;
+  --accent-amber: #d9822b;
+  --accent-botanical: #4e5d4e;
+  --border-hairline: rgba(27, 26, 23, 0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--bg-ivory);
+  --color-cream: var(--bg-cream);
+  --color-champagne: var(--bg-champagne);
+  --color-obsidian: var(--bg-obsidian);
+  --color-charcoal: var(--ink-charcoal);
+  --color-muted: var(--ink-muted);
+  --color-gold: var(--accent-gold);
+  --color-amber: var(--accent-amber);
+  --color-botanical: var(--accent-botanical);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg-ivory);
+  color: var(--ink-charcoal);
+  scroll-behavior: auto;
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* Editorial typography utilities */
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.meta-label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Visually hidden utility for screen-reader-only content */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Accessible focus indicator */
+:where(a:any-link, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+/* Native <dialog> scroll containment (prevents page scroll under modal) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Editorial underline link hover */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Subtle paper grain overlay */
+.grain-overlay {
+  background-image: radial-gradient(
+    rgba(27, 26, 23, 0.04) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+/* Cart drawer slide transition */
+.cart-dialog {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.cart-dialog::backdrop {
+  background: rgba(21, 20, 18, 0.45);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+/* Reduced motion safeguards */
+@media (prefers-reduced-motion: reduce) {
+  .editorial-link::after {
+    transition: none;
+  }
 }
