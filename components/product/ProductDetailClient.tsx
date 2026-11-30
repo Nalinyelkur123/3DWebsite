@@ -291,11 +291,19 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                         aria-hidden="true"
                       />
                     </button>
-                    {isOpen && (
-                      <p className="pb-5 text-sm leading-relaxed text-[#5C574F]">
-                        {acc.content}
-                      </p>
-                    )}
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                        isOpen
+                          ? "grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="pb-5 text-sm leading-relaxed text-[#5C574F]">
+                          {acc.content}
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 );
               })}

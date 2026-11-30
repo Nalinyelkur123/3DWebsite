@@ -41,6 +41,7 @@ export function LumoraExperience() {
   const rootRef = useRef<HTMLDivElement>(null);
   const stageBgRef = useRef<HTMLDivElement>(null);
   const stageWrapRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
   const frontLayerRef = useRef<HTMLDivElement>(null);
   const angleLayerRef = useRef<HTMLDivElement>(null);
   const dropletLayerRef = useRef<HTMLDivElement>(null);
@@ -52,6 +53,7 @@ export function LumoraExperience() {
     rootRef,
     stageBgRef,
     stageWrapRef,
+    progressBarRef,
     frontLayerRef,
     angleLayerRef,
     dropletLayerRef,
@@ -169,6 +171,18 @@ export function LumoraExperience() {
       <CustomCursor mode={cursorMode} enabled={!isMobile && !reducedMotion} />
 
       <Navbar onNavigate={scrollToSection} darkBackground={darkNav} />
+
+      {/* Whisper-thin editorial scroll progress indicator */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px] bg-transparent"
+      >
+        <div
+          ref={progressBarRef}
+          className="h-full w-full origin-left bg-[#B89550]"
+          style={{ transform: "scaleX(0)" }}
+        />
+      </div>
 
       <LumoraProductStage
         stageWrapRef={stageWrapRef}

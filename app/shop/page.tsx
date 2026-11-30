@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ensureGsapRegistered } from "@/lib/gsap";
 import { CATALOG_PRODUCTS, type CatalogProduct } from "@/data/catalog";
 import { Navbar } from "@/components/navbar/Navbar";
 import { Footer } from "@/components/footer/Footer";
@@ -16,6 +17,7 @@ export default function ShopPage() {
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [quickViewProduct, setQuickViewProduct] =
     useState<CatalogProduct | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   const visibleProducts = useMemo(() => {
     const filtered =
@@ -32,6 +34,29 @@ export default function ShopPage() {
     return [...filtered].sort(
       (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
     );
+  }, [selectedCategory, sortBy]);
+
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const gsap = ensureGsapRegistered();
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".shop-card-item",
+        { opacity: 0, y: 12 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.35,
+          stagger: 0.05,
+          ease: "power2.out",
+          clearProps: "transform",
+        }
+      );
+    }, gridRef);
+    return () => ctx.revert();
   }, [selectedCategory, sortBy]);
 
   return (
@@ -101,13 +126,17 @@ export default function ShopPage() {
         </div>
 
         {/* Product Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          ref={gridRef}
+          className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {visibleProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              onQuickView={setQuickViewProduct}
-            />
+            <div key={product.id} className="shop-card-item">
+              <ProductCard
+                product={product}
+                onQuickView={setQuickViewProduct}
+              />
+            </div>
           ))}
         </div>
       </main>

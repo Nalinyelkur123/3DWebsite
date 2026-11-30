@@ -12,6 +12,7 @@ interface UseLumoraScrollParams {
   rootRef: React.RefObject<HTMLDivElement | null>;
   stageBgRef: React.RefObject<HTMLDivElement | null>;
   stageWrapRef: React.RefObject<HTMLDivElement | null>;
+  progressBarRef?: React.RefObject<HTMLDivElement | null>;
   frontLayerRef: React.RefObject<HTMLDivElement | null>;
   angleLayerRef: React.RefObject<HTMLDivElement | null>;
   dropletLayerRef: React.RefObject<HTMLDivElement | null>;
@@ -27,6 +28,7 @@ export function useLumoraScroll({
   rootRef,
   stageBgRef,
   stageWrapRef,
+  progressBarRef,
   frontLayerRef,
   angleLayerRef,
   dropletLayerRef,
@@ -113,6 +115,9 @@ export function useLumoraScroll({
       }
       if (stageBgRef.current) {
         stageBgRef.current.style.backgroundColor = state.bgColor;
+      }
+      if (progressBarRef?.current) {
+        progressBarRef.current.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
       }
 
       if (darkNavRef.current !== state.isDark) {
@@ -284,6 +289,7 @@ export function useLumoraScroll({
     frontLayerRef,
     isMobile,
     isTablet,
+    progressBarRef,
     reducedMotion,
     rootRef,
     stageBgRef,

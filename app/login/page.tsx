@@ -180,11 +180,6 @@ function LoginFormContent() {
             </p>
           </div>
         </div>
-
-        <div className="login-reveal flex items-center justify-between border-t border-[#1B1A17]/10 pt-6 text-xs text-[#5C574F]">
-          <span className="meta-label">VITAMIN C BRIGHTENING SERUM</span>
-          <span>LUMORA LAB</span>
-        </div>
       </aside>
 
       {/* Right Authentication Panel */}

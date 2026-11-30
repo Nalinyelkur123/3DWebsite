@@ -48,7 +48,10 @@ export function IngredientExplorer({ notes }: IngredientExplorerProps) {
         })}
       </div>
 
-      <div className="mt-5 border-t border-[#1B1A17]/10 pt-4">
+      <div
+        key={active.id}
+        className="lumora-fade-up mt-5 border-t border-[#1B1A17]/10 pt-4"
+      >
         <div className="flex items-baseline justify-between gap-2">
           <h3 className="font-editorial text-2xl font-light text-[#1B1A17]">
             {active.name}

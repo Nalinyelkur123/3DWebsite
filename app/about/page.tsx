@@ -193,7 +193,7 @@ export default function AboutPage() {
             </div>
 
             <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-7">
+              <div key={currentStep.code} className="lumora-fade-up lg:col-span-7">
                 <span className="meta-label text-[#B89550]">
                   {currentStep.detail}
                 </span>

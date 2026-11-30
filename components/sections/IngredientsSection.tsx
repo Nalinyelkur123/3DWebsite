@@ -81,7 +81,10 @@ export function IngredientsSection({
           {/* Right editorial ingredient list & active spotlight */}
           <div className="pointer-events-auto lg:col-span-6">
             {/* Active spotlight with subtle connecting hairline */}
-            <div className="mb-10 border-l-2 border-[#B89550] pl-6">
+            <div
+              key={activeIngredient.id}
+              className="lumora-fade-up mb-10 border-l-2 border-[#B89550] pl-6"
+            >
               <div className="flex items-center gap-3">
                 <span className="meta-label text-[#B89550]">
                   {activeIngredient.index} · {activeIngredient.concentration}

@@ -137,6 +137,39 @@ dialog::backdrop {
 }
 
 /* Reduced motion safeguards */
+@keyframes lumora-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes lumora-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lumora-breathe {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: lumora-breathe 5.5s ease-in-out infinite;
+  }
+}
+
+.lumora-fade-up {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: lumora-fade-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .editorial-link::after {
     transition: none;

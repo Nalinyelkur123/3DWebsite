@@ -40,7 +40,10 @@ export function LumoraProductStage({
         {/* Soft studio ground shadow */}
         <div className="pointer-events-none absolute -bottom-3 h-6 w-36 rounded-full bg-[#1B1A17]/20 blur-xl sm:w-44" />
 
-        {/* Inner tilt wrapper for ingredient-focus response (isolated from GSAP outer transform) */}
+        {/* Inner breathing + tilt wrapper (isolated from GSAP outer transform) */}
+        <div
+          className="lumora-breathe relative h-full w-full"
+        >
         <div
           className="relative h-full w-full transition-transform duration-500 ease-out"
           style={{ transform: `rotate(${tiltOffsetDeg}deg)` }}
@@ -92,6 +95,7 @@ export function LumoraProductStage({
               className="object-contain drop-shadow-[0_24px_36px_rgba(27,26,23,0.16)]"
             />
           </div>
+        </div>
         </div>
       </div>
     </div>
